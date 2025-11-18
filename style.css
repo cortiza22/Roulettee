@@ -1,0 +1,107 @@
+/* Reseteo básico */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden; /* Evita barras de scroll */ 
+}
+
+/* El video ocupa toda la pantalla, detrás de todo */
+#video-fondo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+    z-index: -1;
+    filter: brightness(0.7); /* Oscurece un poco el video */
+}
+
+/* Contenedor principal del juego */
+#game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Contenedor de la ruleta y el puntero */
+#wheel-container {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Puntero de la ruleta */
+#puntero {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 40px solid #ffffff; /* Flecha blanca */
+    position: absolute;
+    top: -20px; /* Ajusta la posición para que apunte al borde */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-shadow: 0 0 5px #000;
+}
+
+/* El lienzo (canvas) donde se dibuja la ruleta */
+#ruleta-canvas {
+    width: 500px; /* Tamaño visual */
+    height: 500px;
+}
+
+/* Caja de Pistas */
+#clue-box {
+    width: 400px;
+    padding: 20px;
+    background-color: rgba(50, 50, 50, 0.671); /* Fondo semitransparente */
+    color: white;
+    border-radius: 10px;
+    margin-left: 30px;
+    height: 500px; /* Misma altura que la ruleta */
+    display: flex;
+    flex-direction: column;
+}
+
+#clue-title {
+    color: #ffd700; /* Color amarillo */
+    margin-top: 0;
+}
+
+#clue-text {
+    font-size: 1.2em;
+    flex-grow: 1; /* Ocupa el espacio disponible */
+}
+
+#clue-instruction {
+    font-size: 0.9em;
+    color: #ccc;
+    text-align: right;
+    /* --- NUEVO: Botón de Pantalla Completa --- */
+#fullscreen-btn {
+    background-color: #337ab7; /* Un color azul */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px; /* Espacio para separarlo */
+    font-size: 1em;
+    font-weight: bold;
+}
+
+#fullscreen-btn:hover {
+    background-color: #286090; /* Azul más oscuro al pasar el ratón */
+}
+}
